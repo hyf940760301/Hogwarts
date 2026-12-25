@@ -95,7 +95,7 @@ for row in shots:
  path=row['path'];copyjpg(A/path,path)
  if row.get('old'):
   path=path.replace('.jpg','-before.jpg');copyjpg(A/path,path)
-scale=scale.replace('<nav><a href="reference/', '<nav><a href="./">全景</a><a href="reference/').replace('href="reference/scale-', 'href="https://github.com/hyf940760301/Hogwarts/blob/main/reference/scale-')
+scale=scale.replace('<nav><a href="reference/', '<nav><a href="Panorama.html">全景</a><a href="reference/').replace('href="reference/scale-', 'href="https://github.com/hyf940760301/Hogwarts/blob/main/reference/scale-')
 scale=scale.replace('</style>','@media(max-width:420px){header{padding:0 8px}.brand svg{display:none}nav{gap:7px}}\n</style>')
 write('Scale.html',scale)
 cmp=(A/'Compare.html').read_text()
@@ -112,7 +112,7 @@ for q in plates:
    write(cache[key],b)
   v['src']=cache[key]
 cmp=sub(cmp,j,pack(plates))
-cmp=cmp.replace('<div class="controls">','<div class="controls"><a href="./" class="goHome" title="返回全景">全景</a>',1).replace('</style>','.goHome{font-size:12px;color:var(--gold);text-decoration:none;padding:0 6px;white-space:nowrap}@media(max-width:400px){.controls{gap:0}.controls button{min-width:25px;padding:0 3px}#press{padding:0 4px;margin:0}}\n</style>')
+cmp=cmp.replace('<div class="controls">','<div class="controls"><a href="Panorama.html" class="goHome" title="返回全景">全景</a>',1).replace('</style>','.goHome{font-size:12px;color:var(--gold);text-decoration:none;padding:0 6px;white-space:nowrap}@media(max-width:400px){.controls{gap:0}.controls button{min-width:25px;padding:0 3px}#press{padding:0 4px;margin:0}}\n</style>')
 write('Compare.html',cmp)
 views=json.loads(text('panorama.views.json'))
 maps=[]
@@ -121,12 +121,11 @@ for v in views:
 home=text('panorama.template.html').replace('__DATA__',pack(dict(views=views,maps=maps))).replace('<script>__CODE__</script>','<script src="app/panorama.js"></script>')
 scout=text('index.template.html').replace('__WALKCSS__',text('walk.css')).replace('__SURVEY__',pack(survey))
 scout=span(scout,'<script id="asset"','</body>','<script src="app/scout.js"></script>')
-scout=sub(scout,'<div class="brand">','<a class="brand" href="./" aria-label="返回全景" title="返回全景" style="text-decoration:none;color:inherit">')
-scout=sub(scout,'HBP · 2009 / SCOUT</small></div></div>','← 返回全景　/　SCOUT</small></div></a>')
-for name,page in [('Scout.html',scout),('index.html',home),('Panorama.html',home)]:
- if name!='Scout.html':
+scout=sub(scout,'<div id="actions">','<div id="actions"><a class="panoLink" href="Panorama.html" aria-label="切换至 360° 定点全景" title="切换至 360° 定点全景">360°<span> 全景</span></a>')
+for name,page in [('Scout.html',scout),('index.html',scout),('Panorama.html',home)]:
+ if name=='Panorama.html':
   page=sub(page,'</h1></div></div>','''</h1></div><div class="entryTools">
-    <a class="explore" href="Scout.html" title="打开三维勘景室，首次加载约 65 MB">自由探索 <span>↗</span></a>
+    <a class="explore" href="./" title="打开三维勘景室，首次加载约 65 MB">自由探索 <span>↗</span></a>
     <details id="extra"><summary aria-label="更多页面" title="更多页面">•••</summary><div>
     <a href="Compare.html">版本审片</a><a href="Scale.html">镜头尺度</a>
     <a href="https://github.com/hyf940760301/Hogwarts">工程仓库 ↗</a></div></details>
@@ -135,8 +134,16 @@ for name,page in [('Scout.html',scout),('index.html',home),('Panorama.html',home
 document.addEventListener('click',e=>{if(!extras.contains(e.target))extras.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')extras.open=false})</script></body>""")
 
- page=page.replace('</head>','<link rel="stylesheet" href="app/site.css"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>')
+ page=page.replace('</head>','<link rel="stylesheet" href="app/site.css?v=04-scout"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>')
  assert '<video' not in page and '.mp4' not in page
  write(name,page)
 write('app/site.css',(W/'site.css').read_text())
+emblem=re.search(r'<svg viewBox="0 0 40 44">.*?</svg>',scout).group()
+emblem=emblem.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" stroke="#e4c793" stroke-linejoin="round" stroke-width="2" fill="none" ').replace('<path ','<rect width="40" height="44" fill="#111619" stroke="none" rx="6"/><path ')
+icon='data:image/svg+xml;base64,'+base64.b64encode(emblem.encode()).decode()
+for name in ['Scout.html','index.html','Panorama.html','Compare.html','Scale.html']:
+ page=(SITE/name).read_text().replace('<title>','<link rel="icon" href="'+icon+'">\n<title>',1)
+ write(name,page)
+assert (SITE/'index.html').read_bytes()==(SITE/'Scout.html').read_bytes()
+
 print('survey',len(survey['cameras']),'plates',len(plates),'shots',len(shots),'pano',len(views))

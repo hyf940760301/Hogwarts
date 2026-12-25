@@ -1,149 +1,150 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>霍格沃茨 · 场景研究 04 · 360° 定点环视</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0cm9rZT0iI2U0Yzc5MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNDAgNDQiPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0NCIgZmlsbD0iIzExMTYxOSIgc3Ryb2tlPSJub25lIiByeD0iNiIvPjxwYXRoIGQ9Ik0zIDM3aDM0TTcgMzVWMjBsMy0xMiAzIDEydjdsMy0ydi04bDQtMTUgNCAxNXY4bDMgMnYtN2wzLTEyIDMgMTJ2MTVNMyAzN1YyNmw0IDJtMzAgOVYyNmwtNCAyTTE2IDM1di01bDQtMyA0IDN2NU0yMCAxNXY3TTEwIDIxdjJtMjAtMnYyTTkgNDBoMjIiLz48L3N2Zz4=">
+<title>霍格沃茨 · 数字勘景室</title>
 <style>
-*{box-sizing:border-box}
-:root{--gold:#efd3a5;--mono:ui-monospace,Menlo,Consolas,monospace;--panel:#10181ceb}
-body{background:#10171c;color:#faf7f0;margin:0;overflow:hidden;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
-canvas,#fallback{position:fixed;width:100%;height:100%;inset:0;touch-action:none}
-canvas{cursor:grab}canvas:active{cursor:grabbing}#fallback{object-fit:contain}
-header,footer{position:fixed;left:0;right:0;padding:clamp(18px,2.35vw,42px);display:flex;align-items:center;justify-content:space-between;gap:15px;pointer-events:none}
-header{top:0;padding-top:max(env(safe-area-inset-top),2vw);padding-bottom:62px;background:linear-gradient(#03090ee0,transparent)}
-footer{bottom:0;align-items:flex-end;padding-bottom:max(env(safe-area-inset-bottom),2.2vw);padding-top:90px;background:linear-gradient(transparent,#040a10e8)}
-.brand{display:flex;gap:13px;align-items:center}
-.brand strong{font:20px Georgia,serif;letter-spacing:3px}
-.brand small,#info,#readout{display:block;font:11px var(--mono);color:var(--gold);letter-spacing:1.3px}
-.brand small{font-size:10px;margin-top:5px}
-svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.brand svg{width:40px;height:40px;color:var(--gold);stroke-width:1.2}
-nav,.tray,#looks,.row,.toolbar{display:flex;gap:5px;align-items:center}
-nav,.tray,#looks{background:var(--panel);border-radius:7px;padding:4px;border:1px solid #ffffff30;backdrop-filter:blur(10px)}
-button{font:inherit;color:inherit;background:none;cursor:pointer;pointer-events:auto;border:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;white-space:nowrap;height:35px;min-width:35px;padding:0 12px}
-button:hover{background:#ffffff19}button:focus-visible{outline:2px solid var(--gold)}
-button[aria-pressed=true]{background:var(--gold);color:#1b2326}
-nav i{font:11px var(--mono);opacity:.75}
-h1{font-size:29px;letter-spacing:3px;line-height:1;margin:9px 0 4px;font-weight:550;text-shadow:0 1px 6px #111a}
-#info{font-size:10px}#readout{font-size:10px;letter-spacing:1px;color:#eee9e0;white-space:nowrap}
-.toolbar{gap:8px}
-.toolbar button,#export,#clean{font-size:12px}
-.icon{padding:0 8px}
-#actions{display:flex;align-items:flex-end;flex-direction:column;gap:11px}
-#clean,#export{color:var(--gold)}
-#progress{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 16px;background:var(--panel);border-radius:7px;pointer-events:none}
-#show{display:none;position:fixed;left:14px;top:14px;opacity:0;background:var(--panel)}
-#show:focus,#show:hover{opacity:1}
-body.clean header,body.clean footer,[hidden]{display:none!important}
-body.clean #show{display:inline-flex}
-#note{position:fixed;bottom:max(2.4vw,24px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#f9f9f9;letter-spacing:.9px;text-shadow:0 1px 3px #000}
-@media(max-width:1220px){#note{display:none}}
-@media(max-width:850px){
-  header,footer{padding:18px 16px}header{padding-bottom:50px}footer{padding-top:42px}
-  .brand svg{display:none}.brand strong{font-size:16px}.brand small,#info{font-size:9px}
-  h1{font-size:22px}button{padding:0 9px;gap:7px}.toolbar{gap:5px}
-  .wide{display:none}.tray .icon{padding:0 6px}
-}
-@media(max-width:660px){
-  .brand{display:none}header{justify-content:center;padding:15px 10px 44px}
-  nav{width:min(100%,425px);justify-content:space-between;gap:2px}
-  nav button{font-size:12px;flex:1;padding:0 4px;height:36px;gap:5px}nav i{font-size:9px}
-  footer{align-items:flex-start;flex-direction:column;gap:12px;padding:64px 12px max(env(safe-area-inset-bottom),16px)}
-  #actions{width:100%}.toolbar{width:100%;justify-content:space-between}
-  .tray,#looks{gap:1px}#looks button,.tray button{font-size:11px;padding:0 7px;min-width:31px}
-  h1{font-size:21px;letter-spacing:1px;margin:7px 0 0}
-  #readout{position:absolute;right:13px;bottom:calc(max(env(safe-area-inset-bottom),16px) + 59px);font-size:9px;letter-spacing:.2px}
-  #info{letter-spacing:.9px}#export,#clean{padding:0 5px}
-}
-@media(max-width:380px){nav i{display:none}#looks button,.tray button{padding:0 5px;min-width:26px}#readout{font-size:8px}#info{font-size:8px}}
-@media(max-height:480px){
-  header{padding-top:9px;padding-bottom:25px}footer{padding-bottom:10px;padding-top:28px}
-  .brand svg,#info,#readout{display:none}h1{margin-top:0;font-size:19px}
-}
+*{box-sizing:border-box} :root{--bg:#111619;--gold:#e4c793;--mute:#9fa9ab;--line:#ffffff20;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{background:var(--bg);margin:0;color:#f4f1e9;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;user-select:none;overflow:hidden}
+main{height:100dvh;display:flex;flex-direction:column} button,select,input{font:inherit;color:inherit;outline-offset:4px;accent-color:var(--gold)}
+button,select{cursor:pointer;border:0;background:none;white-space:nowrap;padding:0}button:disabled,select:disabled{opacity:.35;cursor:default}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500;transition:background .15s,color .15s}
+svg{display:inline-block;width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,footer,.row,.meta,#actions,#modes,.brand,.pill{display:flex;align-items:center}
+header{height:64px;padding:0 24px;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;flex-shrink:0;position:relative;z-index:3}
+.brand{gap:11px}.brand svg{color:var(--gold);width:35px;height:41px;stroke-width:1.15}
+.brand strong{font:19px Georgia,serif;letter-spacing:3px}.brand small{display:block;margin-top:3px;color:var(--gold);font:9px var(--mono);letter-spacing:2.1px}
+#modes{gap:4px;background:#080c0f;border:1px solid #ffffff18;padding:3px;border-radius:7px}#modes button{height:29px;padding:0 13px;border-radius:4px;font-size:12px;color:#adb6b9}#modes .on{background:#333b40;color:#fff;box-shadow:0 1px 3px #0003}
+#actions{gap:12px}#actions button{height:32px;padding:0 6px;color:#d0d6d8}#actions button:last-child{border:1px solid #d6b88177;color:var(--gold);padding:0 13px;border-radius:5px}#actions button:hover,.tool:hover,.single:hover,#modes button:hover{color:#fff;background:#ffffff12}#stage{background:#090d0f;flex:1 1 auto;min-height:0;overflow:hidden;position:relative;display:grid;place-items:center}
+#frame{position:absolute;overflow:hidden}#canvas{display:block;position:absolute;inset:0;height:100%;width:100%;cursor:grab;touch-action:none}#canvas:active{cursor:grabbing}
+#photo{position:absolute;width:100%;height:100%;object-fit:contain;top:0;left:0;pointer-events:none}
+#wipe{width:100%;position:absolute;left:0;top:0;height:100%;pointer-events:none;display:flex;align-items:center}
+#bar{background:#fff;width:1px;height:100%;position:absolute;left:50%}#handle{background:#eee8da;color:#1a1f21;position:absolute;left:-18px;top:calc(50% - 17px);width:36px;height:36px;box-shadow:0 1px 15px #0004;border-radius:50%;display:grid;place-items:center;pointer-events:auto;cursor:ew-resize;touch-action:none}
+#caps{position:absolute;inset:17px;pointer-events:none;background:linear-gradient(#fffe,#fffe) top left/13px 1px,linear-gradient(#fffe,#fffe) top left/1px 13px,linear-gradient(#fffe,#fffe) top right/13px 1px,linear-gradient(#fffe,#fffe) top right/1px 13px,linear-gradient(#fffe,#fffe) bottom left/13px 1px,linear-gradient(#fffe,#fffe) bottom left/1px 13px,linear-gradient(#fffe,#fffe) bottom right/13px 1px,linear-gradient(#fffe,#fffe) bottom right/1px 13px;background-repeat:no-repeat;opacity:.44}
+#look{position:absolute;top:22px;left:26px;display:flex;flex-direction:column;gap:7px;align-items:start}
+.pill,.tool,#cutPanel,#lensPanel,#brief,.chip{background:#11191deb;backdrop-filter:blur(15px);border:1px solid #ffffff23;border-radius:6px;color:#f4f3ef}
+.pill{height:34px;gap:4px;padding:0 8px 0 11px}.pill svg{color:var(--gold)}.pill select{font-size:12px;height:100%;padding:0 8px 0 1px;border:0;outline:none}.pill option{color:white;background:#1f262b}
+.vl{width:1px;background:var(--line);height:16px;margin:0 5px}.tool{font-size:12px;height:34px;padding:0 11px;gap:7px}.tool.on{color:var(--gold);background:#2d302d}
+#cutPanel,#lensPanel{padding:14px 16px;width:230px;font-size:12px}#cutPanel input,#lensPanel input{display:block;width:100%;margin:10px 0 1px}.row{justify-content:space-between;gap:8px}.row output{font:12px var(--mono);color:var(--gold)}#rightTop{display:flex;gap:7px;position:absolute;right:26px;top:22px}#rightTop .tool{padding:0;width:34px}#lensPanel{position:absolute;right:26px;bottom:72px;z-index:1}#lensPanel div:nth-of-type(2){margin-top:10px}#lensPanel button{font:12px var(--mono);color:#d8c79d}
+#baseline{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(#0000,#060b0ed4);padding:62px 26px 23px;pointer-events:none}#baseline button{pointer-events:auto}#shotName{font-weight:550;letter-spacing:2px;font-size:26px;margin:5px 0 0;line-height:1.3}#station{color:var(--gold);font:11px var(--mono);letter-spacing:2.2px;text-shadow:0 1px 5px #111}#status{gap:6px}#status .tool{font:12px var(--mono)}
+#bgTip{position:absolute;top:20px;left:50%;transform:translate(-50%);font:11px var(--mono);letter-spacing:1px;padding:6px 12px}.loading{position:absolute;inset:0;background:#11191e;display:flex;gap:16px;align-items:center;justify-content:center;color:var(--gold);letter-spacing:2px;z-index:5}
+footer{display:block;background:#101518;padding:0 20px 12px;border-top:1px solid var(--line);flex-shrink:0}
+.meta{height:37px;color:var(--mute);justify-content:space-between;font-size:11px;gap:16px}
+.meta strong{color:#e9e7e1;font-weight:500;font-size:12px;letter-spacing:1px}.meta em{font:11px var(--mono);font-style:normal;color:var(--gold);margin-left:10px}.meta .hint{flex:1;text-align:center;letter-spacing:.3px}.meta button{height:25px;width:26px;color:#c5ccd0;border-radius:4px}
+#rail{display:flex;gap:10px;overflow:auto;scrollbar-width:none;scroll-snap-type:x proximity}#rail::-webkit-scrollbar{display:none}
+.shot{scroll-snap-align:start;flex:0 0 clamp(122px,10.45vw,170px);display:block;text-align:left;border-radius:4px;color:#bac2c5;overflow:hidden}
+.shot .img{display:block;aspect-ratio:1.93;position:relative;overflow:hidden;border:2px solid transparent;border-radius:5px}
+.shot img{width:100%;height:100%;object-fit:cover;opacity:.72;display:block}
+.shot .num{position:absolute;left:5px;top:5px;font:10px var(--mono);padding:2px 5px;color:#fff;background:#0e151aca;border-radius:2px}
+.shot .cap{display:flex;align-items:center;justify-content:space-between;font:11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:5px 3px 0}.cap small{font:10px var(--mono);color:#8f989c}
+.shot.on .img{border-color:var(--gold)}.shot.on,.shot.on small{color:var(--gold)}.shot.on .num{background:var(--gold);color:#231e15}.shot.on img,.shot:hover img{opacity:1}
+dialog{color:#eee8da;background:#192226;border:1px solid #bfad8a77;border-radius:10px;max-width:min(92vw,480px);padding:24px 28px}dialog::backdrop{background:#060c11ad;backdrop-filter:blur(6px)}h2{font-size:20px;margin:0;letter-spacing:1px}dialog p{color:#c3cbcb;line-height:1.75}dialog b{font-weight:500;color:var(--gold)}dialog .row button{padding:6px}#toast{position:absolute;left:50%;top:40%;transform:translateX(-50%);padding:12px 16px;pointer-events:none;z-index:4}
+[hidden]{display:none!important}body.clean header,body.clean footer,body.clean .hud,body.clean #caps{display:none!important}body.clean #exitClean{display:flex!important;opacity:0;position:absolute;top:10px;right:10px}body.clean #exitClean:hover,body.clean #exitClean:focus{opacity:1}
+@media(max-width:870px){.optional,.meta .hint{display:none}header{padding:0 12px;gap:6px;height:54px}.brand strong{font-size:15px}.brand small{font-size:8px;letter-spacing:1px}.brand svg{width:26px}#actions{gap:3px}#actions button:last-child{padding:0 7px}#modes button{padding:0 7px}#shotName{font-size:21px}#look{left:13px;top:14px}#rightTop{right:13px;top:14px}#baseline{padding:36px 14px 14px}footer{padding:0 10px 9px}}
+@media(max-width:580px){.brand div,.smallhide,#caps{display:none}#station{font-size:9px;letter-spacing:1px}#status .tool{font-size:10px;padding:0 7px}.shot{flex-basis:114px}#baseline{gap:5px}#shotName{font-size:18px}#rightTop{top:58px;flex-direction:column}#look{max-width:calc(100% - 26px)}.pill{padding:0 6px;gap:1px}#actions button{padding:0 5px}.meta{height:31px}}
+@media(max-height:570px){footer{display:none}header{height:44px}.brand svg{height:31px}#baseline{padding:25px 14px 13px}#shotName{font-size:17px}#look,#rightTop{top:10px}#caps{display:none}}
+#plate{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain;opacity:.45}
+#plateTools{position:absolute;top:67px;right:26px;padding:8px 12px;font-size:11px}#plateTools input{width:100px}#plateTools output{color:var(--gold)}#plateTools button{padding:3px}
+#rightTop #plateBtn{width:auto;padding:0 11px}
+@media(max-width:580px){#rightTop #plateBtn{padding:0;width:34px}#plateTools{top:auto;bottom:78px;right:12px}}
+#timber,.loading div{background:#101719db;border:1px solid #ffffff2e;border-radius:7px}
+#timber.on{color:var(--gold);border-color:#cba76588}
+.loading div{font-size:13px;letter-spacing:2px;padding:13px 19px}
+@media(max-width:685px){#timber{position:absolute;top:41px;left:0}}
+#modes .journey{color:var(--gold)}
+#modes .journey.on{background:#ae9059;color:#121514}
+.touring footer,.touring #look,.touring #baseline,.touring #rightTop,.touring #caps,.touring #plateTools,.touring #lensPanel,.touring #plate{display:none!important}
+#tour{pointer-events:none;position:absolute;inset:0;overflow:hidden;color:#f6efdc;letter-spacing:.03em}
+#tour button,#tour select{pointer-events:auto;touch-action:none}
+#tour .strip,#tour .mark,#tour .op,#tour .joy,.pin{border:1px solid #d7bd8f55;background:#101619de;border-radius:6px;backdrop-filter:blur(14px);box-shadow:0 3px 19px #0002}
+#tour .strip{position:absolute;top:17px;left:18px;display:flex;max-width:calc(100% - 36px);gap:1px;padding:4px;flex-wrap:wrap}
+.strip button,.strip select{height:31px;padding:0 10px;font-size:12px;border-radius:4px}
+.strip option,.strip optgroup{background:#151a1b}
+.strip button:hover,.strip select:hover,.joy button:active{background:#fff2}
+#tour .mark{position:absolute;left:18px;bottom:18px;padding:12px 16px;line-height:1.7;max-width:min(390px,calc(100% - 38px));font-size:12px}
+#where{font:18px Georgia,"Songti SC",serif;letter-spacing:.14em}
+#bearing{font:11px var(--mono);color:var(--gold);margin-left:12px}
+#guide{color:#e3e3df;display:block;margin-top:5px}
+#op{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:var(--gold);padding:10px 15px;max-width:95%;font-size:13px}
+#op:hover,.pin:hover{background:#43372b;color:white}
+#tour .joy{position:absolute;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,36px);gap:2px;padding:5px}
+.joy button{height:35px;color:#eee4cc;border-radius:5px;font:16px Georgia}
+#tour .north{position:absolute;right:24px;top:27px;text-shadow:0 1px 5px black;letter-spacing:3px}
+.pin,#walker{position:absolute;transform:translate(-50%,-50%)}
+.pin{font-size:12px;padding:6px 10px;color:var(--gold)}
+#walker{width:12px;height:12px;box-shadow:0 0 0 4px #efc87560,0 0 0 1px #322a24;border-radius:50%;background:#efc875}
+#walker:before{content:'';width:0;height:0;position:absolute;left:1px;top:-11px;border:5px solid transparent;border-top:0;border-bottom:9px solid #efc875}
+#paper{width:442px;max-height:87dvh;overflow-y:auto;border:1px solid #bdaa7a9c;color:#f6eedd;background:linear-gradient(130deg,#29302e,#111a1c 80%);padding:24px}
+#paper h2{font:24px Georgia,"Songti SC",serif;letter-spacing:.09em}
+#paper small{font:11px var(--mono);color:var(--gold);letter-spacing:.14em;display:block;margin:0 0 15px}
+#paper p{white-space:pre-line;line-height:1.92;font-size:14px}
+#papermenu{display:grid;gap:7px}
+#paper button{padding:10px;border-radius:4px;text-align:left;justify-content:flex-start;color:#efdaa9;background:#d8b9770c;border:1px solid #dfc18a45}
+#paper button:hover{background:#efd6a423}
+#paper .close{margin-top:16px;border:0;text-align:center;color:#cdd4d1;background:none;width:100%;justify-content:center}
+@media(max-width:1040px){header{gap:6px;padding:0 10px}.optional{display:none}#modes button{padding:0 7px}}
+@media(max-width:720px){.brand div{display:none}.strip select,.strip button{padding:0 6px}#tour .mark{bottom:12px;left:12px;max-width:calc(100% - 155px)}#guide{font-size:11px}.north{display:none}#tour .joy{right:12px;bottom:12px}#op{bottom:30%}}
+@media(max-width:540px){.brand,#actions #export{display:none}#modes{gap:1px}#modes button{padding:0 4px;font-size:11px}#actions{gap:1px}#tour .strip{top:9px;left:9px;max-width:calc(100% - 18px)}#tour .mark{padding:9px}#where{font-size:15px}#bearing{font-size:10px;margin-left:6px}}
+@media(max-width:385px){#actions #capture{display:none}#modes button{font-size:10px}}
+@media(max-height:475px){#tour .mark{padding:7px 10px}#op{bottom:30%}#guide{display:none}}
 
-.filmEntry{display:flex;align-items:center;gap:24px}
-@media(max-width:900px){.filmEntry{gap:10px}}
-@media(max-width:1360px){#note{display:none}}
-@media(max-width:1030px){nav button{padding:0 8px;gap:6px}.brand svg{display:none}.brand strong{font-size:16px}.brand small{font-size:9px}}
-@media(max-width:885px){
-  .brand{display:none}header{justify-content:center}
-  nav{width:min(100%,760px);gap:3px}
-  nav button{flex:1;gap:5px;padding:0 6px;font-size:12px}
-  .toolbar button{padding-inline:7px}
-}
-@media(max-width:744px){
-  .toolbar button,#looks button{gap:3px;font-size:11px;padding-inline:5px}
-  .filmEntry{gap:7px}.tray,.toolbar,#looks{gap:3px}
-  #info{letter-spacing:.32px}
-  #readout{font-size:9px}
-}
-@media(max-width:660px){
-  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,565px);gap:3px}
-  nav button{padding:0 2px;gap:5px;height:34px;font-size:12px}
-  .filmEntry{width:100%;justify-content:space-between}
-  
-  #actions{gap:6px}
-  #readout{position:static;align-self:flex-start;font-size:9px}
-  footer{gap:8px}
-  #info{letter-spacing:1.1px}
-  .toolbar{gap:2px}
-  #looks,.tray{gap:1px}
-}
-@media(max-width:387px){
-  .toolbar button,#looks button,.tray button,#clean,#export{font-size:10px;padding:0 4px;min-width:25px}
-  .tray,#looks{padding:2px}
-}
-@media(max-width:660px) and (max-height:480px){
-  nav{display:flex;width:100%;gap:1px}nav i{display:none}
-  nav button{font-size:10px}
-  .filmEntry{position:relative}
-  
-}
-@media(max-width:440px) and (max-height:480px){
-  nav{display:grid}
-  nav button{height:27px}
-}
-@media(max-width:1260px){nav button{padding:0 8px;gap:5px;font-size:12px}.brand svg{display:none}}
-@media(max-width:1100px){nav i{display:none}nav button{padding:0 7px}}
-@media(max-width:710px){nav button{padding:0 4px}nav{gap:2px}}
-@media(max-width:480px){nav button{font-size:11px;padding:0 2px}#looks button{padding:0 4px;font-size:10px}}
-@media(max-width:480px) and (max-height:480px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style><link rel="stylesheet" href="app/site.css"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>
+#reading{position:absolute;top:81px;left:18px;border-radius:4px;background:#0b1215dd;padding:9px 12px;color:#ffdf9c;font-size:12px;text-shadow:0 1px 5px black}
+#ruler.on{color:#151515;background:var(--gold)}
+@media(max-width:650px){#reading{top:107px;left:10px;font-size:11px}#tour .strip{right:9px}.north{display:none}}
+
+#contact[aria-pressed="true"]{color:var(--gold);background:#bb965721}
+#contact[aria-pressed="false"]{color:#adb3b3}
+
+
+@media(max-width:760px){.brand div{display:none}}
+@media(min-width:386px) and (max-width:405px){header{padding:0 6px;gap:4px}#modes button{padding:0 3px}}
+@media(max-width:355px){header{padding:0 5px;gap:3px}#modes button{padding:0 3px}}
+@media(max-width:315px){#modes{min-width:0;overflow-x:auto;scrollbar-width:none}#modes button{flex:none}}
+</style>
+<link rel="stylesheet" href="app/site.css?v=04-scout"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>
 <body>
-<canvas id="sphere" aria-label="定点全景。拖动或按方向键环视，滚轮或双指缩放。"></canvas>
-<img id="fallback" hidden alt="360° 等距柱状展开图">
+<main>
 <header>
-<div class="brand">
-<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16"/><ellipse cx="21" cy="21" rx="7" ry="16" transform="rotate(33 21 21)"/><ellipse cx="21" cy="21" rx="17" ry="5" transform="rotate(-20 21 21)"/><path d="M2 21h5m28 0h5M21 2v5m0 28v5"/><circle cx="21" cy="21" r="2"/></svg>
-<div><strong>HOGWARTS</strong><small>HBP · 2009 / 360° · V4</small></div>
-</div>
-<nav aria-label="切换全景机位"></nav>
-</header>
-<footer>
-<div class="filmEntry"><div aria-live="polite"><span id="info"></span><h1></h1></div><div class="entryTools">
-    <a class="explore" href="Scout.html" title="打开三维勘景室，首次加载约 65 MB">自由探索 <span>↗</span></a>
-    <details id="extra"><summary aria-label="更多页面" title="更多页面">•••</summary><div>
-    <a href="Compare.html">版本审片</a><a href="Scale.html">镜头尺度</a>
-    <a href="https://github.com/hyf940760301/Hogwarts">工程仓库 ↗</a></div></details>
-    </div></div>
-<div id="note">拖动环视　·　滚轮变焦　·　按 1–8 切换</div>
-<div id="actions">
-<span id="readout"></span>
-<div class="toolbar">
-<div id="looks" role="group" aria-label="快速取景"></div>
-<div class="tray">
-<button id="out" class="icon" title="缩小（−）" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-<button id="home" title="复位（R）">复位</button>
-<button id="in" class="icon" title="放大（+）" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-<button id="export" title="导出当前透视机位 JSON，可在 Blender 中导入" aria-label="导出机位"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="wide">机位</span></button>
-<button id="clean" title="隐藏界面（H），轻点画面或按 Esc 恢复" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
-</div></div></div>
-</footer>
-<button id="show">显示界面</button>
-<div id="progress" role="status">加载全景…</div>
+<div class="brand"><svg viewBox="0 0 40 44"><path d="M3 37h34M7 35V20l3-12 3 12v7l3-2v-8l4-15 4 15v8l3 2v-7l3-12 3 12v15M3 37V26l4 2m30 9V26l-4 2M16 35v-5l4-3 4 3v5M20 15v7M10 21v2m20-2v2M9 40h22"/></svg><div><strong>HOGWARTS</strong><small>HBP · 2009 / SCOUT</small></div></div>
+<div id="modes"><button data-mode="live" class="on">实时勘景</button><button class="journey" id="first" title="第一人称 P" disabled>第一人称</button><button class="journey" id="plan" title="俯视 M" disabled>俯视</button><button data-mode="render">Cycles 影像</button><button data-mode="compare">对照</button></div>
+<div id="actions"><a class="panoLink" href="Panorama.html" aria-label="切换至 360° 定点全景" title="切换至 360° 定点全景">360°<span> 全景</span></a>
 
-<script type="application/json" id="maps">{"views":[{"file":"01_Campus","title":"城堡上空","label":"CAMPUS","eye":[-4,-107,56],"forward":[0,1,0],"pitch":-10.6,"fov":82,"looks":[["主塔群",[-49,-15,39],59],["天文塔",[42.75,17.75,57],55]]},{"file":"02_Observatory","title":"天文塔","label":"OBSERVATORY","eye":[39.59,17.75,67.68],"forward":[1,0,0],"pitch":6,"fov":97,"looks":[["浑天仪",[42.75,17.75,69.36],65],["回望主塔",[-50,-11,43],64]]},{"file":"03_Hall","title":"大礼堂","label":"GREAT HALL","eye":[-59,-37,1.64],"forward":[-1,0,0],"pitch":15,"fov":81,"looks":[["魔法天顶",[-64.2,-37.8,20.1],84],["教授席",[-79,-37,3.7],42],["回看入口",[-41.5,-37,6.21],79]]},{"file":"04_Quidditch","title":"魁地奇球场","label":"QUIDDITCH PITCH","eye":[-281,250,22],"forward":[-74,5,0],"pitch":-7,"fov":74,"looks":[["东侧球门",[-213,255,22],54],["城堡方向",[0,0,25],55]]},{"file":"05_Hoard","title":"有求必应屋","label":"ROOM OF REQUIREMENT","eye":[28.14,43.18,20.65],"forward":[-3.84,-2.64,0],"pitch":8,"fov":78,"looks":[["消失柜",[24.3,40.54,21.35],59],["浑天仪",[29.832,45.382,21.58],54],["藏物高架",[31.7,41.02,23.9],68]]},{"file":"06_Bath","title":"级长盥洗室","label":"PREFECTS’ BATHROOM","eye":[3.2,41.41,20.65],"forward":[-1,0.3,0],"pitch":2,"fov":76,"looks":[["海船彩窗",[-3,50.18,21.9],46],["金蛋",[-2.3,45.4,19.28],34],["拱顶",[-3,43,27.8],86]]},{"file":"07_Study","title":"校长室","label":"HEADMASTER’S OFFICE","eye":[-104.8,20.25,33.48],"forward":[-1,-0.06,0],"pitch":9,"fov":77,"looks":[["主桌与高拱",[-112.36,20.25,35.34],62],["冥想盆",[-107.68,19.55,33.06],42],["记忆瓶柜",[-109.52,17.98,33.64],56],["上层书廊",[-118.07,19.97,36.298],44]]},{"file":"08_Loch","title":"黑湖水下","label":"BENEATH THE LOCH","eye":[-126.37,-252.14,-51.94],"forward":[0.18,1,0],"pitch":5,"fov":79,"looks":[["岩床",[-125.49,-249.94,-55.24],72],["水草",[-121.8,-248.52,-51.28],65],["水面",[-121.03,-247.8,-37],78]]}],"maps":["panorama/01_Campus.jpg","panorama/02_Observatory.jpg","panorama/03_Hall.jpg","panorama/04_Quidditch.jpg","panorama/05_Hoard.jpg","panorama/06_Bath.jpg","panorama/07_Study.jpg","panorama/08_Loch.jpg"]}</script>
-<script src="app/panorama.js"></script>
-<script>const extras=document.getElementById('extra')
-document.addEventListener('click',e=>{if(!extras.contains(e.target))extras.open=false})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')extras.open=false})</script></body></html>
+<button id="help" title="操作说明" aria-label="操作说明" data-i="help"></button><button id="capture" title="保存当前画面" aria-label="保存当前画面" data-i="snap"><span class="optional">截图</span></button><button id="export" data-i="save" title="导出机位 JSON" aria-label="导出机位"><span class="optional">导出机位</span></button></div>
+</header>
+<section id="stage">
+<div id="frame"><canvas id="canvas"></canvas><img id="photo" hidden alt="Blender 离线渲染"><div id="wipe" hidden><div id="bar"><div id="handle" data-i="drag"></div></div></div><img id="plate" hidden alt=""><div id="caps"></div></div>
+<div class="hud" id="look">
+<div class="row"><div class="pill"><span data-i="sun"></span><select id="sun" aria-label="照明"><option value="day">暮光</option><option value="blue">蓝调</option><option value="flat">中性光</option></select><span class="vl"></span><span data-i="cube"></span><select id="surface" aria-label="显示模式"><option value="pbr">材质</option><option value="clay">白模</option><option value="wire">线框</option><option value="normal">法线</option><option value="group">分区</option></select></div>
+<button class="tool" id="cut" data-i="slice">剖切</button><button hidden class="tool" id="timber">查看木构</button></div>
+<div id="cutPanel" hidden><div class="row"><select id="axis" style="background:#21292c" aria-label="剖切方向"><option value="z">Z · 楼层</option><option value="x">X · 东西</option><option value="y">Y · 南北</option></select><output id="limit"></output></div><input id="level" type="range" min="-37" max="101" step=".1" value="68" aria-label="剖切位置"></div></div>
+<div id="rightTop" class="hud"><input id="localFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="plateBtn" class="tool" data-i="overlay" title="叠加本地参考图" aria-label="叠加本地参考图"><span class="smallhide">参考图</span></button><button id="reset" title="复位 R" aria-label="复位" class="tool" data-i="reset"></button><button id="clean" title="净画面 H" aria-label="净画面" class="tool" data-i="expand"></button></div>
+<div class="hud chip row" id="plateTools" hidden><span>叠加</span><input id="alpha" aria-label="参考透明度" type="range" min="0" max="100" value="45"><output id="pct">45%</output><button id="removePlate" title="移除参考图" aria-label="移除参考图" data-i="x"></button></div>
+<div id="lensPanel" class="hud" hidden><div class="row"><span><span id="gate">焦距 · 水平片门</span></span><output id="fnum"></output></div><input type="range" id="focal" min="10" max="135" step=".1" aria-label="焦距"><div class="row" id="primes"></div></div>
+<div id="baseline" class="hud"><div><div id="station"></div><div id="shotName"></div></div><div id="status" class="row">
+<button id="drive" class="tool" data-i="orbit">环绕</button><button id="lens" class="tool" data-i="aperture"><span id="lensValue"></span></button><button id="height" title="实时相机标高" class="tool smallhide"></button></div></div>
+<div class="hud" id="tour" hidden>
+<div id="pins"></div><div id="walker" hidden></div>
+<div class="strip"><select id="places" aria-label="选择落脚点"><option value="" hidden disabled selected>前往地点</option></select><button id="homeFoot" title="回到出发点 R">归位</button><button id="lookSky" title="切换平视与仰望" hidden>仰望</button><select id="vaultWeather" title="魔法天顶天气" aria-label="魔法天顶天气" hidden><option value="0">月夜流云</option><option value="1">晴昼</option><option value="2">雷雨云</option></select><button id="book">课表与笔记</button><button id="daylight">晨光</button><button id="ruler" title="放置标杆并量距">量距</button><button id="optic" title="轮换 22、25、28、35 毫米">25 mm</button><button id="scope" hidden>全校</button><button id="contact" aria-pressed="true" title="切换屏幕空间接触阴影与灯光柔晕，关闭可减轻显卡负载" hidden>光影</button><button id="quiet" title="隐藏界面 H">净画面</button></div>
+<div id="reading" hidden></div><div id="north" class="north" hidden>↑ N</div>
+<div class="mark"><span id="where"></span><span id="bearing"></span><span id="guide"></span></div>
+<button class="op" id="op" hidden></button>
+<div class="joy"><button data-key="arrowleft" aria-label="左转">↶</button><button data-key="w" aria-label="前进">↑</button><button data-key="arrowright" aria-label="右转">↷</button><button data-key="a" aria-label="左移">←</button><button data-key="s" aria-label="后退">↓</button><button data-key="d" aria-label="右移">→</button></div>
+</div>
+<div id="bgTip" class="chip hud" hidden></div><div id="toast" class="chip" hidden></div>
+<div id="loader" class="loading">载入城堡、球场与材质…</div>
+<button id="exitClean" class="tool" hidden>显示界面</button>
+</section>
+<footer><div class="meta"><div><strong>勘景机位</strong><em id="index">01 / 20</em></div><span class="hint" id="hint">拖动环绕　·　右键平移　·　滚轮推进　·　双击选取目标　·　WASD 移动</span><div class="row"><button class="single" id="prev" title="上一机位" aria-label="上一机位" data-i="prev"></button><button class="single" id="next" title="下一机位" aria-label="下一机位" data-i="next"></button></div></div>
+<div id="rail"></div></footer>
+</main>
+
+<dialog id="paper"><small id="date"></small><h2 id="headline"></h2><p id="story"></p><div id="papermenu"></div><button class="close" id="shut">继续探索　Esc</button></dialog>
+<dialog id="manual"><div class="row"><h2>勘景操作</h2><button id="dismiss" aria-label="关闭" data-i="x"></button></div>
+<p><b>校内生活</b><br>按 P 进入第一人称，M 切换俯视。WASD 步行，拖动转头，Shift 快走，靠近有提示的物件按 F，J 查看课表。俯视可拖动、滚轮缩放、点选地标落地。左上角可选目的地。「量距」模式下，依次单击两个可见实体表面，第一点放置 1.70 米参照杆，第二点显示直线、水平与高差。再点「量距」清除。焦距按钮轮换 22、25、28、35 毫米。宿舍通向南侧壁炉间，再沿上层西侧两段楼梯下楼。楼梯厅南门切换至礼堂前院。天文塔与球场等可从地点菜单抵达。</p>
+<p><b>机位与移动</b><br>用左右键切换机位，R 复位。拖动环绕，右键平移，滚轮推进，双击选取目标。切至「自由」后，拖动改变视线方向。WASD 平移，Q / E 降低或升高，Shift 加速。自由摄影机可穿过几何。</p>
+<p><b>取景与剖切</b><br>点击焦距调整镜头。剖切支持 X、Y、Z 三个方向，位置按 Blender 米制坐标显示。实时勘景可变更材质和光照。H 隐藏界面，Esc 恢复。</p>
+<p><b>两端对照</b><br>Cycles 为预渲染静帧。进入对照会恢复当前预设机位和 16∶9 画幅，拖动分隔线对照左侧 Cycles 与右侧 Three.js。在实时模式下点击「参考图」可叠加本机图片，取景框随图像比例调整。参考图仅在本地处理。导出的 JSON 可用于 Blender 机位导入。</p>
+<p><b>建筑研究 · 04</b><br>第一人称可前往黑湖水下，按 Q 下潜、E 上浮。七楼双扇门在靠近时开启。校长室可沿两侧石梯登上书廊。按 F 操作消失柜、金蛋或查看冥想盆。从「前往地点」选择「大礼堂魔法天顶」可仰看云层、切换天气。选择「钟楼机械室」可走到钟面后方。天文塔上、下层均可进入。实时机位 17 至 19 可切换帷幕与木构。校园为布局研究，非实测复原。分区色中，赭金代表天文塔，蓝色代表礼堂内装，灰白代表主堡建筑，砖红代表西北侧的魁地奇球场，其余为地形和附属环境。</p></dialog>
+<script id="dataset" type="application/json">{"version":"02","cameras":[{"id":"01","title":"湖畔全景","label":"Lakeside","eye":[-136,-363,36],"at":[-1,0,16],"lens":39,"img":"review/01.jpg"},{"id":"02","title":"高架桥","label":"Viaduct","eye":[26,-162,-8],"at":[1,-12,10],"lens":20,"img":"review/02.jpg"},{"id":"03","title":"天文塔","label":"Astronomy","eye":[109,-98,76],"at":[47,22,60],"lens":29,"img":"review/03.jpg"},{"id":"04","title":"观测平台","label":"Observatory","eye":[46.38,20.62,67.72],"at":[42.27,18.26,68.34],"lens":13.8,"img":"review/04.jpg"},{"id":"05","title":"下层仪器","label":"Lower gallery","eye":[46.4,20.82,63.86],"at":[42.7,17.64,64.32],"lens":20,"img":"review/05.jpg"},{"id":"06","title":"大礼堂","label":"Great Hall","eye":[-45.06,-37,1.63],"at":[-77,-37,7.3],"lens":21,"img":"review/06.jpg"},{"id":"07","title":"教授席","label":"High table","eye":[-70.25,-37,1.64],"at":[-78,-37,2.51],"lens":24,"img":"review/07.jpg"},{"id":"08","title":"船屋","label":"Boathouse","eye":[-43,-183,-11],"at":[-74,-80,-22],"lens":39,"img":"review/08.jpg"},{"id":"09","title":"校园俯视","label":"Survey","eye":[0,-30,390],"at":[0,-10,0],"lens":35,"img":"review/09.jpg"},{"id":"10","title":"塔顶回望","label":"Western view","eye":[39.65,17.4,68.36],"at":[-46,-17,46],"lens":19,"img":"review/10.jpg"},{"id":"11","title":"双环细部","label":"Meridian","eye":[45.71,18.07,68.53],"at":[42.75,17.75,69.37],"lens":24,"img":"review/11.jpg"},{"id":"12","title":"礼堂反打","label":"Reverse","eye":[-65,-37,1.72],"at":[-42,-37,10.1],"lens":17.5,"img":"review/12.jpg"},{"id":"13","title":"西南高点","label":"The crag","eye":[-247,-218,126],"at":[-5,-3,21],"lens":34,"img":"review/13.jpg"},{"id":"14","title":"中庭","label":"Middle court","eye":[49.3,-15.6,1.74],"at":[47,18,25],"lens":12,"img":"review/14.jpg"},{"id":"15","title":"主塔群","label":"West towers","eye":[-148,-97,58],"at":[-50,-13,42],"lens":27,"img":"review/15.jpg"},{"id":"16","title":"对岸","label":"East bank","eye":[132,-323,51],"at":[-5,5,22],"lens":34,"img":"review/16.jpg"},{"id":"17","title":"魁地奇球场","label":"Quidditch","eye":[-389,435,233],"at":[-284,252,14],"lens":36,"img":"review/17.jpg"},{"id":"18","title":"场内球门","label":"Goal hoops","eye":[-311,236,20.2],"at":[-353,255,23.4],"lens":28,"img":"review/18.jpg"},{"id":"19","title":"看台回望","label":"Grandstand","eye":[-284,296.74,45.21],"at":[-317,245,23.6],"lens":22,"img":"review/19.jpg"},{"id":"20","title":"塔内侧阶","label":"Tower stair","eye":[45.19,14.97,67.52],"at":[41.56,17.95,67.33],"lens":18,"img":"review/20.jpg"}],"geometry":{"T01_Lake":[4,1,2],"T02_Hills_Glen":[80192,158952,158952],"T03_Forest_Canopy":[350988,220470,265476],"T04_West_Crag":[16451,32550,32550],"T06_West_Outcrops":[10388,8030,17071],"T05_East_Crag":[16451,32550,32550],"T07_East_Outcrops":[10124,7832,16654],"T07b_Shore_Scree":[4608,3328,7168],"T08_Cliff_Stair":[4128,3080,6224],"T09_Crag_RetainingWall":[352,256,544],"T09b_South_Parapets":[1648,1216,2512],"T10_Boathouse_Stone":[2562,1905,3876],"T11_Boathouse_Roof":[624,446,988],"T12_Boathouse_Piers":[3768,2494,6316],"C01_GreatHall__ashlar":[27236,23775,48691],"C02_GreatHall__slating":[1984,1566,3282],"C03_GreatHall__ridge_lantern":[313,199,546],"C04_Viaduct__arches":[6652,5366,12076],"C05_Viaduct__parapets":[1512,1134,2268],"C06_GrandStaircase__drum":[13162,9770,22322],"C07_GrandStaircase__spire":[9685,6715,16970],"C08_Headmasters__nested_bartizans":[4659,3213,7998],"C09_GrandStaircase__side_towers":[5770,4144,9626],"C10_Entrance__cloister":[11501,9159,20378],"C11_WestCourt__west_range":[12628,9503,20738],"C12_WestCourt__south_range":[5772,4479,9406],"C13_WestCourt__north_range":[15016,11311,24694],"C14_WestCourt__east_range":[9678,8237,16778],"C15_ClockTower":[8593,6573,14416],"C16_NorthernCourt":[11571,9666,20098],"C17_LowerWest__battlements":[11142,8607,18662],"C18_MiddleCourt__arcades":[17466,15252,31260],"C19_MiddleCourt__west_range":[17088,12889,27996],"C20_MiddleCourt__east_range":[16753,12556,27720],"C21_MiddleCourt__north_range":[11596,9610,19676],"C22_NorthWing__long_gallery":[15012,11618,24364],"C23_NorthWing__bell_towers":[18475,13679,30246],"C24_TrainingGrounds__curtain_walls":[10632,9378,19152],"C25_Glasshouses":[2040,1440,3240],"C26_Ravine__timber_walk":[6500,4660,10344],"C27_West__terrace":[6746,5648,12052],"C28_GreatHall__entry_portal":[1044,764,1740],"C29_GreatHall__flying_buttresses":[24346,16760,34492],"C30_GreatHall__rose_and_verges":[6168,5040,10272],"C31_GreatHall__apron":[352,264,528],"C32_West__fortifications":[10789,7825,17145],"C33_East__fortifications":[7429,5293,12021],"C34_Viaduct__cutwaters":[8496,6156,13176],"C35_East__stair_cores":[9529,6832,16271],"C36_West__lodgings":[12426,9144,21252],"C37_Rear__perimeter_walk":[6436,4424,10696],"C38_Gates__stone_courses":[4664,3426,7140],"C39_Gatehouse__lancet_frieze":[790,646,1346],"A01_D_section":[805,440,1500],"A02_Lancets":[8809,5889,13431],"A03_Corbels":[2408,1458,4194],"A04_Ravine_portal":[827,501,1517],"A05_Gabled_roof":[6256,3876,9754],"A06_Spire":[4839,3355,7865],"A07_Observation_decks":[91088,69044,163672],"A08_Landings":[18464,13818,32640],"A11_Turret_threshold":[9124,6894,16836],"A09_Armillary_major":[49622,30960,61848],"A10_Armillary_minor":[12400,9456,21384],"H01_YorkStone":[6888,5166,10332],"H02_Panelling":[7512,5472,11592],"H03_ClusteredPiers":[4256,3612,7784],"H04_HammerbeamRoof":[12096,9072,19512],"H05_Flambeaux":[16944,12896,28624],"H06_CeremonialTextiles":[26756,21112,42304],"H07_Refectory_1":[34777,29978,64686],"H08_Refectory_2":[34359,29622,63886],"H09_Refectory_3":[34281,29572,63806],"H10_Refectory_4":[34432,29689,64056],"H11_SteppedDais":[5882,4849,9864],"H12_HighTable":[10540,8226,19264],"H13_HourglassCounter":[2744,2074,4788],"H14_SuspendedCandles":[19448,15334,32912],"H15_OpenOakDoors":[5108,3402,8648],"H16_ScreenAndGallery":[1996,1558,3520],"H17_Enchanted_roof":[4504,3374,6748],"Q01_Grass__regulation_oval":[1730,864,1728],"Q02_Grounds__chalk":[1772,952,2096],"Q03_West__three_rings":[3426,2694,6480],"Q04_East__three_rings":[3426,2694,6480],"Q05_Bleachers__raked_seating":[20568,8820,17680],"Q06_Spectator__timber_trestles":[45312,30344,75248],"Q07_Spectator__galleries":[22200,16572,33456],"Q08_Match__house_cloths":[23996,16952,33976],"Q09_Moor__verges":[10800,3435,3930],"Q10_Moor__stadium_approach":[6352,4186,10532]},"palette":{"stone":"998975","stone2":"766b5e","ashlar":"b4a38b","trim":"cab793","slate":"34414b","slate2":"45515d","lead":"444953","dark":"141a1b","glass":"263537","lit":"ffc477","wood":"4a301e","oak":"78533a","walnut":"60402b","iron":"444448","bronze":"886141","gold":"c5a063","floor":"776c5d","tile":"988777","plaster":"bfae97","red":"802927","green":"245b4a","blue":"263d68","cloth":"68564b","paper":"dfd1a8","candle":"edd8af","flame":"ffcd74","silver":"a59884","wine":"520d13","rock":"4b4844","rock2":"5c5a54","rock3":"363838","turf":"535841","turf2":"65613a","turf3":"3f4936","pine":"172222","pine2":"1e302a","pine3":"27382f","lake":"172b2d","hill":"323e3e","hill2":"354043","hill3":"404543","stained":"a4b7b4","ruby":"814d3b","amber":"bb9560","azure":"5a737b","patina":"577064","skyvault":"294056","starlight":"cde5fc","qgrass":"59623b","qgrass2":"647149","qchalk":"dddbbf","qmud":"776146","qred":"743027","qgold":"bc9243","qblue":"32495e","qsilver":"b2b5ab","qgreen":"34584a","qblack":"292828","qcream":"e2cc9b"}}</script>
+<script src="app/scout.js"></script></body></html>

@@ -1,14 +1,14 @@
 # Hogwarts
 
-[进入 360° 全景](https://hyf940760301.github.io/Hogwarts/) · [三维自由探索](https://hyf940760301.github.io/Hogwarts/Scout.html) · [版本审片](https://hyf940760301.github.io/Hogwarts/Compare.html) · [镜头尺度检查](https://hyf940760301.github.io/Hogwarts/Scale.html)
+[实时勘景与自由探索](https://hyf940760301.github.io/Hogwarts/) · [360° 定点全景](https://hyf940760301.github.io/Hogwarts/Panorama.html) · [版本审片](https://hyf940760301.github.io/Hogwarts/Compare.html) · [镜头尺度检查](https://hyf940760301.github.io/Hogwarts/Scale.html)
 
 霍格沃茨建筑与环境研究 04。网站提供 8 个全景机位、20 个勘景机位、50 个第一人称落点和 6 张局部地图。非官方项目，与原作权利方及华纳兄弟无隶属或合作关系。部分尺度及区域连接为游览设计。
 
 ## 游览
 
-- 进入全景后拖动环视，滚轮或双指缩放，按 1 至 8 切换场景。
-- 点击「自由探索」进入实时三维场景。建议使用支持 WebGL 2 的桌面浏览器。首次加载校园模型约 60 MB，首次进入教学与生活区另载约 39 MB。
+- 首页直接打开 Scout 实时三维勘景室。建议使用支持 WebGL 2 的桌面浏览器。首次加载校园模型约 60 MB，首次进入教学与生活区另载约 39 MB。
 - 按 P 进入第一人称，按 M 切换俯视，使用 WASD 移动，F 交互，J 打开课表和手记。H 切换界面。
+- 点击「360° 全景」进入定点环视，滚轮或双指缩放，按 1 至 8 切换场景。
 - 详见[使用说明与场景边界](STUDIO.md)及[建筑与材质来源](reference/sources.md)。
 
 ## 下载完整工程

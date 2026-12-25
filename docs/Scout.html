@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0cm9rZT0iI2U0Yzc5MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNDAgNDQiPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0NCIgZmlsbD0iIzExMTYxOSIgc3Ryb2tlPSJub25lIiByeD0iNiIvPjxwYXRoIGQ9Ik0zIDM3aDM0TTcgMzVWMjBsMy0xMiAzIDEydjdsMy0ydi04bDQtMTUgNCAxNXY4bDMgMnYtN2wzLTEyIDMgMTJ2MTVNMyAzN1YyNmw0IDJtMzAgOVYyNmwtNCAyTTE2IDM1di01bDQtMyA0IDN2NU0yMCAxNXY3TTEwIDIxdjJtMjAtMnYyTTkgNDBoMjIiLz48L3N2Zz4=">
 <title>霍格沃茨 · 数字勘景室</title>
 <style>
 *{box-sizing:border-box} :root{--bg:#111619;--gold:#e4c793;--mute:#9fa9ab;--line:#ffffff20;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -101,13 +102,13 @@ dialog{color:#eee8da;background:#192226;border:1px solid #bfad8a77;border-radius
 @media(max-width:355px){header{padding:0 5px;gap:3px}#modes button{padding:0 3px}}
 @media(max-width:315px){#modes{min-width:0;overflow-x:auto;scrollbar-width:none}#modes button{flex:none}}
 </style>
-<link rel="stylesheet" href="app/site.css"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>
+<link rel="stylesheet" href="app/site.css?v=04-scout"><meta name="description" content="霍格沃茨建筑与场景研究。切换八处 360° 全景，以第一人称或俯视视角探索校园。"></head>
 <body>
 <main>
 <header>
-<a class="brand" href="./" aria-label="返回全景" title="返回全景" style="text-decoration:none;color:inherit"><svg viewBox="0 0 40 44"><path d="M3 37h34M7 35V20l3-12 3 12v7l3-2v-8l4-15 4 15v8l3 2v-7l3-12 3 12v15M3 37V26l4 2m30 9V26l-4 2M16 35v-5l4-3 4 3v5M20 15v7M10 21v2m20-2v2M9 40h22"/></svg><div><strong>HOGWARTS</strong><small>← 返回全景　/　SCOUT</small></div></a>
+<div class="brand"><svg viewBox="0 0 40 44"><path d="M3 37h34M7 35V20l3-12 3 12v7l3-2v-8l4-15 4 15v8l3 2v-7l3-12 3 12v15M3 37V26l4 2m30 9V26l-4 2M16 35v-5l4-3 4 3v5M20 15v7M10 21v2m20-2v2M9 40h22"/></svg><div><strong>HOGWARTS</strong><small>HBP · 2009 / SCOUT</small></div></div>
 <div id="modes"><button data-mode="live" class="on">实时勘景</button><button class="journey" id="first" title="第一人称 P" disabled>第一人称</button><button class="journey" id="plan" title="俯视 M" disabled>俯视</button><button data-mode="render">Cycles 影像</button><button data-mode="compare">对照</button></div>
-<div id="actions">
+<div id="actions"><a class="panoLink" href="Panorama.html" aria-label="切换至 360° 定点全景" title="切换至 360° 定点全景">360°<span> 全景</span></a>
 
 <button id="help" title="操作说明" aria-label="操作说明" data-i="help"></button><button id="capture" title="保存当前画面" aria-label="保存当前画面" data-i="snap"><span class="optional">截图</span></button><button id="export" data-i="save" title="导出机位 JSON" aria-label="导出机位"><span class="optional">导出机位</span></button></div>
 </header>
