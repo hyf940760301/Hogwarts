@@ -21,3 +21,9 @@ summary:focus-visible,.explore:focus-visible,.brand:focus-visible{outline:2px so
 @media(max-width:440px){.filmEntry #info{letter-spacing:0}.filmEntry h1{letter-spacing:0;font-size:18px}}
 @media(max-width:355px){.filmEntry h1{font-size:15px}.explore{padding:0 7px}.explore span{display:none}#extra summary{width:29px}}
 @media(max-width:450px){#modes{min-width:0;overflow-x:auto;scrollbar-width:none}#modes button{flex:none}}
+@media(max-width:760px){
+  main>header a.brand{display:flex;flex:none;gap:0;white-space:nowrap}
+  main>header a.brand svg{display:none}
+  main>header a.brand:after{content:"‹ 全景";font:12px -apple-system,"PingFang SC",sans-serif;color:var(--gold)}
+}
+@media(max-width:355px){main>header a.brand:after{font-size:11px}}
