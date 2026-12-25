@@ -1,0 +1,13 @@
+7200 frames · 1 shots · 11 intervals · 0 critical
+[continuous] 0–7199
+  BLOCK? f262–270 4.37s–4.50s T01 worst f270 T01/lake 0.120m eye [-106.1582,-186.279,-37.0405] hit [-106.1046,-186.1789,-37] 9/9 rays, target 6m
+  NEAR f267–269 4.45s–4.48s T01 worst f269 T01/lake 0.149m eye [-106.54,-186.8702,-37.1486] hit [-106.54,-186.8702,-37] 
+  WATERLINE CLIP f270–270 4.50s–4.50s T01 worst f270 T01/lake 0.041m eye [-106.1582,-186.279,-37.0405] hit [-106.1582,-186.279,-37] 
+  WATERLINE CROSS f270–271 4.50s–4.52s T01 worst f270.378 T01/lake 0.000m eye [-106.0119,-186.0551,-37] hit [-106.0119,-186.0551,-37] 
+  NEAR f271–275 4.52s–4.58s T01 worst f271 T01/lake 0.067m eye [-105.7711,-185.6864,-36.9333] hit [-105.7711,-185.6864,-37] 
+  BLOCK? f2372–2395 39.53s–39.92s A07 worst f2391 A07/ashlar 2.057m eye [48.7648,20.0525,67.4559] hit [46.7808,19.7821,67.9253] 6/9 rays, target 6m
+  BLOCK? f2503–2511 41.72s–41.85s A09 worst f2511 A09/bronze 1.396m eye [44.3055,19.5454,67.3386] hit [43.3146,18.9343,68.1091] 6/9 rays, target 6m
+  BLOCK? f2571–2574 42.85s–42.90s A07 worst f2574 A07/ashlar 2.253m eye [41.3237,19.882,67.6716] hit [39.3679,19.246,68.5915] 6/9 rays, target 6m
+  BLOCK? f2581–2586 43.02s–43.10s A07 worst f2586 A07/ashlar 1.750m eye [40.7519,20.0886,67.9032] hit [39.1241,19.8055,68.4799] 6/9 rays, target 6m
+  BLOCK? f4462–4466 74.37s–74.43s U16 worst f4466 U16/walnut 2.594m eye [26.5599,42.9422,21.2312] hit [24.5311,41.3473,20.9712] 6/9 rays, target 6m
+  BLOCK? f4470–4492 74.50s–74.87s U16,U10 worst f4489 U10/stone 2.383m eye [25.2621,42.9405,21.1358] hit [23.254,41.6904,20.8483] 6/9 rays, target 6m

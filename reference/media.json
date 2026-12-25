@@ -1,0 +1,32 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 3840,
+            "height": 2160,
+            "color_space": "bt709",
+            "r_frame_rate": "60/1",
+            "duration": "120.000000",
+            "nb_frames": "7200",
+            "side_data_list": [
+                {
+
+                }
+            ]
+        },
+        {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "120.000000",
+            "nb_frames": "5626"
+        }
+    ]
+}

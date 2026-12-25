@@ -1,0 +1,43 @@
+#modes .journey{color:var(--gold)}
+#modes .journey.on{background:#ae9059;color:#121514}
+.touring footer,.touring #look,.touring #baseline,.touring #rightTop,.touring #caps,.touring #plateTools,.touring #lensPanel,.touring #plate{display:none!important}
+#tour{pointer-events:none;position:absolute;inset:0;overflow:hidden;color:#f6efdc;letter-spacing:.03em}
+#tour button,#tour select{pointer-events:auto;touch-action:none}
+#tour .strip,#tour .mark,#tour .op,#tour .joy,.pin{border:1px solid #d7bd8f55;background:#101619de;border-radius:6px;backdrop-filter:blur(14px);box-shadow:0 3px 19px #0002}
+#tour .strip{position:absolute;top:17px;left:18px;display:flex;max-width:calc(100% - 36px);gap:1px;padding:4px;flex-wrap:wrap}
+.strip button,.strip select{height:31px;padding:0 10px;font-size:12px;border-radius:4px}
+.strip option,.strip optgroup{background:#151a1b}
+.strip button:hover,.strip select:hover,.joy button:active{background:#fff2}
+#tour .mark{position:absolute;left:18px;bottom:18px;padding:12px 16px;line-height:1.7;max-width:min(390px,calc(100% - 38px));font-size:12px}
+#where{font:18px Georgia,"Songti SC",serif;letter-spacing:.14em}
+#bearing{font:11px var(--mono);color:var(--gold);margin-left:12px}
+#guide{color:#e3e3df;display:block;margin-top:5px}
+#op{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:var(--gold);padding:10px 15px;max-width:95%;font-size:13px}
+#op:hover,.pin:hover{background:#43372b;color:white}
+#tour .joy{position:absolute;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,36px);gap:2px;padding:5px}
+.joy button{height:35px;color:#eee4cc;border-radius:5px;font:16px Georgia}
+#tour .north{position:absolute;right:24px;top:27px;text-shadow:0 1px 5px black;letter-spacing:3px}
+.pin,#walker{position:absolute;transform:translate(-50%,-50%)}
+.pin{font-size:12px;padding:6px 10px;color:var(--gold)}
+#walker{width:12px;height:12px;box-shadow:0 0 0 4px #efc87560,0 0 0 1px #322a24;border-radius:50%;background:#efc875}
+#walker:before{content:'';width:0;height:0;position:absolute;left:1px;top:-11px;border:5px solid transparent;border-top:0;border-bottom:9px solid #efc875}
+#paper{width:442px;max-height:87dvh;overflow-y:auto;border:1px solid #bdaa7a9c;color:#f6eedd;background:linear-gradient(130deg,#29302e,#111a1c 80%);padding:24px}
+#paper h2{font:24px Georgia,"Songti SC",serif;letter-spacing:.09em}
+#paper small{font:11px var(--mono);color:var(--gold);letter-spacing:.14em;display:block;margin:0 0 15px}
+#paper p{white-space:pre-line;line-height:1.92;font-size:14px}
+#papermenu{display:grid;gap:7px}
+#paper button{padding:10px;border-radius:4px;text-align:left;justify-content:flex-start;color:#efdaa9;background:#d8b9770c;border:1px solid #dfc18a45}
+#paper button:hover{background:#efd6a423}
+#paper .close{margin-top:16px;border:0;text-align:center;color:#cdd4d1;background:none;width:100%;justify-content:center}
+@media(max-width:1040px){header{gap:6px;padding:0 10px}.optional{display:none}#modes button{padding:0 7px}}
+@media(max-width:720px){.brand div{display:none}.strip select,.strip button{padding:0 6px}#tour .mark{bottom:12px;left:12px;max-width:calc(100% - 155px)}#guide{font-size:11px}.north{display:none}#tour .joy{right:12px;bottom:12px}#op{bottom:30%}}
+@media(max-width:540px){.brand,#actions #export{display:none}#modes{gap:1px}#modes button{padding:0 4px;font-size:11px}#actions{gap:1px}#tour .strip{top:9px;left:9px;max-width:calc(100% - 18px)}#tour .mark{padding:9px}#where{font-size:15px}#bearing{font-size:10px;margin-left:6px}}
+@media(max-width:385px){#actions #capture{display:none}#modes button{font-size:10px}}
+@media(max-height:475px){#tour .mark{padding:7px 10px}#op{bottom:30%}#guide{display:none}}
+
+#reading{position:absolute;top:81px;left:18px;border-radius:4px;background:#0b1215dd;padding:9px 12px;color:#ffdf9c;font-size:12px;text-shadow:0 1px 5px black}
+#ruler.on{color:#151515;background:var(--gold)}
+@media(max-width:650px){#reading{top:107px;left:10px;font-size:11px}#tour .strip{right:9px}.north{display:none}}
+
+#contact[aria-pressed="true"]{color:var(--gold);background:#bb965721}
+#contact[aria-pressed="false"]{color:#adb3b3}

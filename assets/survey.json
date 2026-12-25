@@ -1,0 +1,843 @@
+{
+  "version": "02",
+  "cameras": [
+    {
+      "id": "01",
+      "title": "湖畔全景",
+      "label": "Lakeside",
+      "eye": [
+        -136,
+        -363,
+        36
+      ],
+      "at": [
+        -1,
+        0,
+        16
+      ],
+      "lens": 39
+    },
+    {
+      "id": "02",
+      "title": "高架桥",
+      "label": "Viaduct",
+      "eye": [
+        26,
+        -162,
+        -8
+      ],
+      "at": [
+        1,
+        -12,
+        10
+      ],
+      "lens": 20
+    },
+    {
+      "id": "03",
+      "title": "天文塔",
+      "label": "Astronomy",
+      "eye": [
+        109,
+        -98,
+        76
+      ],
+      "at": [
+        47,
+        22,
+        60
+      ],
+      "lens": 29
+    },
+    {
+      "id": "04",
+      "title": "观测平台",
+      "label": "Observatory",
+      "eye": [
+        46.38,
+        20.62,
+        67.72
+      ],
+      "at": [
+        42.27,
+        18.26,
+        68.34
+      ],
+      "lens": 13.8
+    },
+    {
+      "id": "05",
+      "title": "下层仪器",
+      "label": "Lower gallery",
+      "eye": [
+        46.4,
+        20.82,
+        63.86
+      ],
+      "at": [
+        42.7,
+        17.64,
+        64.32
+      ],
+      "lens": 20
+    },
+    {
+      "id": "06",
+      "title": "大礼堂",
+      "label": "Great Hall",
+      "eye": [
+        -45.06,
+        -37,
+        1.63
+      ],
+      "at": [
+        -77,
+        -37,
+        7.3
+      ],
+      "lens": 21
+    },
+    {
+      "id": "07",
+      "title": "教授席",
+      "label": "High table",
+      "eye": [
+        -70.25,
+        -37,
+        1.64
+      ],
+      "at": [
+        -78,
+        -37,
+        2.51
+      ],
+      "lens": 24
+    },
+    {
+      "id": "08",
+      "title": "船屋",
+      "label": "Boathouse",
+      "eye": [
+        -43,
+        -183,
+        -11
+      ],
+      "at": [
+        -74,
+        -80,
+        -22
+      ],
+      "lens": 39
+    },
+    {
+      "id": "09",
+      "title": "校园俯视",
+      "label": "Survey",
+      "eye": [
+        0,
+        -30,
+        390
+      ],
+      "at": [
+        0,
+        -10,
+        0
+      ],
+      "lens": 35
+    },
+    {
+      "id": "10",
+      "title": "塔顶回望",
+      "label": "Western view",
+      "eye": [
+        39.65,
+        17.4,
+        68.36
+      ],
+      "at": [
+        -46,
+        -17,
+        46
+      ],
+      "lens": 19
+    },
+    {
+      "id": "11",
+      "title": "双环细部",
+      "label": "Meridian",
+      "eye": [
+        45.71,
+        18.07,
+        68.53
+      ],
+      "at": [
+        42.75,
+        17.75,
+        69.37
+      ],
+      "lens": 24
+    },
+    {
+      "id": "12",
+      "title": "礼堂反打",
+      "label": "Reverse",
+      "eye": [
+        -65,
+        -37,
+        1.72
+      ],
+      "at": [
+        -42,
+        -37,
+        10.1
+      ],
+      "lens": 17.5
+    },
+    {
+      "id": "13",
+      "title": "西南高点",
+      "label": "The crag",
+      "eye": [
+        -247,
+        -218,
+        126
+      ],
+      "at": [
+        -5,
+        -3,
+        21
+      ],
+      "lens": 34
+    },
+    {
+      "id": "14",
+      "title": "中庭",
+      "label": "Middle court",
+      "eye": [
+        49.3,
+        -15.6,
+        1.74
+      ],
+      "at": [
+        47,
+        18,
+        25
+      ],
+      "lens": 12
+    },
+    {
+      "id": "15",
+      "title": "主塔群",
+      "label": "West towers",
+      "eye": [
+        -148,
+        -97,
+        58
+      ],
+      "at": [
+        -50,
+        -13,
+        42
+      ],
+      "lens": 27
+    },
+    {
+      "id": "16",
+      "title": "对岸",
+      "label": "East bank",
+      "eye": [
+        132,
+        -323,
+        51
+      ],
+      "at": [
+        -5,
+        5,
+        22
+      ],
+      "lens": 34
+    },
+    {
+      "id": "17",
+      "title": "魁地奇球场",
+      "label": "Quidditch",
+      "eye": [
+        -389,
+        435,
+        233
+      ],
+      "at": [
+        -284,
+        252,
+        14
+      ],
+      "lens": 36
+    },
+    {
+      "id": "18",
+      "title": "场内球门",
+      "label": "Goal hoops",
+      "eye": [
+        -311,
+        236,
+        20.2
+      ],
+      "at": [
+        -353,
+        255,
+        23.4
+      ],
+      "lens": 28
+    },
+    {
+      "id": "19",
+      "title": "看台回望",
+      "label": "Grandstand",
+      "eye": [
+        -284,
+        296.74,
+        45.21
+      ],
+      "at": [
+        -317,
+        245,
+        23.6
+      ],
+      "lens": 22
+    },
+    {
+      "id": "20",
+      "title": "塔内侧阶",
+      "label": "Tower stair",
+      "eye": [
+        45.19,
+        14.97,
+        67.52
+      ],
+      "at": [
+        41.56,
+        17.95,
+        67.33
+      ],
+      "lens": 18
+    }
+  ],
+  "geometry": {
+    "T01_Lake": [
+      4,
+      1,
+      2
+    ],
+    "T02_Hills_Glen": [
+      80192,
+      158952,
+      158952
+    ],
+    "T03_Forest_Canopy": [
+      350988,
+      220470,
+      265476
+    ],
+    "T04_West_Crag": [
+      16451,
+      32550,
+      32550
+    ],
+    "T06_West_Outcrops": [
+      10388,
+      8030,
+      17071
+    ],
+    "T05_East_Crag": [
+      16451,
+      32550,
+      32550
+    ],
+    "T07_East_Outcrops": [
+      10124,
+      7832,
+      16654
+    ],
+    "T07b_Shore_Scree": [
+      4608,
+      3328,
+      7168
+    ],
+    "T08_Cliff_Stair": [
+      4128,
+      3080,
+      6224
+    ],
+    "T09_Crag_RetainingWall": [
+      352,
+      256,
+      544
+    ],
+    "T09b_South_Parapets": [
+      1648,
+      1216,
+      2512
+    ],
+    "T10_Boathouse_Stone": [
+      2562,
+      1905,
+      3876
+    ],
+    "T11_Boathouse_Roof": [
+      624,
+      446,
+      988
+    ],
+    "T12_Boathouse_Piers": [
+      3768,
+      2494,
+      6316
+    ],
+    "C01_GreatHall__ashlar": [
+      27236,
+      23775,
+      48691
+    ],
+    "C02_GreatHall__slating": [
+      1984,
+      1566,
+      3282
+    ],
+    "C03_GreatHall__ridge_lantern": [
+      313,
+      199,
+      546
+    ],
+    "C04_Viaduct__arches": [
+      6652,
+      5366,
+      12076
+    ],
+    "C05_Viaduct__parapets": [
+      1512,
+      1134,
+      2268
+    ],
+    "C06_GrandStaircase__drum": [
+      13162,
+      9770,
+      22322
+    ],
+    "C07_GrandStaircase__spire": [
+      9685,
+      6715,
+      16970
+    ],
+    "C08_Headmasters__nested_bartizans": [
+      4659,
+      3213,
+      7998
+    ],
+    "C09_GrandStaircase__side_towers": [
+      5770,
+      4144,
+      9626
+    ],
+    "C10_Entrance__cloister": [
+      11501,
+      9159,
+      20378
+    ],
+    "C11_WestCourt__west_range": [
+      12628,
+      9503,
+      20738
+    ],
+    "C12_WestCourt__south_range": [
+      5772,
+      4479,
+      9406
+    ],
+    "C13_WestCourt__north_range": [
+      15016,
+      11311,
+      24694
+    ],
+    "C14_WestCourt__east_range": [
+      9678,
+      8237,
+      16778
+    ],
+    "C15_ClockTower": [
+      8593,
+      6573,
+      14416
+    ],
+    "C16_NorthernCourt": [
+      11571,
+      9666,
+      20098
+    ],
+    "C17_LowerWest__battlements": [
+      11142,
+      8607,
+      18662
+    ],
+    "C18_MiddleCourt__arcades": [
+      17466,
+      15252,
+      31260
+    ],
+    "C19_MiddleCourt__west_range": [
+      17088,
+      12889,
+      27996
+    ],
+    "C20_MiddleCourt__east_range": [
+      16753,
+      12556,
+      27720
+    ],
+    "C21_MiddleCourt__north_range": [
+      11596,
+      9610,
+      19676
+    ],
+    "C22_NorthWing__long_gallery": [
+      15012,
+      11618,
+      24364
+    ],
+    "C23_NorthWing__bell_towers": [
+      18475,
+      13679,
+      30246
+    ],
+    "C24_TrainingGrounds__curtain_walls": [
+      10632,
+      9378,
+      19152
+    ],
+    "C25_Glasshouses": [
+      2040,
+      1440,
+      3240
+    ],
+    "C26_Ravine__timber_walk": [
+      6500,
+      4660,
+      10344
+    ],
+    "C27_West__terrace": [
+      6746,
+      5648,
+      12052
+    ],
+    "C28_GreatHall__entry_portal": [
+      1044,
+      764,
+      1740
+    ],
+    "C29_GreatHall__flying_buttresses": [
+      24346,
+      16760,
+      34492
+    ],
+    "C30_GreatHall__rose_and_verges": [
+      6168,
+      5040,
+      10272
+    ],
+    "C31_GreatHall__apron": [
+      352,
+      264,
+      528
+    ],
+    "C32_West__fortifications": [
+      10789,
+      7825,
+      17145
+    ],
+    "C33_East__fortifications": [
+      7429,
+      5293,
+      12021
+    ],
+    "C34_Viaduct__cutwaters": [
+      8496,
+      6156,
+      13176
+    ],
+    "C35_East__stair_cores": [
+      9529,
+      6832,
+      16271
+    ],
+    "C36_West__lodgings": [
+      12426,
+      9144,
+      21252
+    ],
+    "C37_Rear__perimeter_walk": [
+      6436,
+      4424,
+      10696
+    ],
+    "C38_Gates__stone_courses": [
+      4664,
+      3426,
+      7140
+    ],
+    "C39_Gatehouse__lancet_frieze": [
+      790,
+      646,
+      1346
+    ],
+    "A01_D_section": [
+      805,
+      440,
+      1500
+    ],
+    "A02_Lancets": [
+      8809,
+      5889,
+      13431
+    ],
+    "A03_Corbels": [
+      2408,
+      1458,
+      4194
+    ],
+    "A04_Ravine_portal": [
+      827,
+      501,
+      1517
+    ],
+    "A05_Gabled_roof": [
+      6256,
+      3876,
+      9754
+    ],
+    "A06_Spire": [
+      4839,
+      3355,
+      7865
+    ],
+    "A07_Observation_decks": [
+      91088,
+      69044,
+      163672
+    ],
+    "A08_Landings": [
+      18464,
+      13818,
+      32640
+    ],
+    "A11_Turret_threshold": [
+      9124,
+      6894,
+      16836
+    ],
+    "A09_Armillary_major": [
+      49622,
+      30960,
+      61848
+    ],
+    "A10_Armillary_minor": [
+      12400,
+      9456,
+      21384
+    ],
+    "H01_YorkStone": [
+      6888,
+      5166,
+      10332
+    ],
+    "H02_Panelling": [
+      7512,
+      5472,
+      11592
+    ],
+    "H03_ClusteredPiers": [
+      4256,
+      3612,
+      7784
+    ],
+    "H04_HammerbeamRoof": [
+      12096,
+      9072,
+      19512
+    ],
+    "H05_Flambeaux": [
+      16944,
+      12896,
+      28624
+    ],
+    "H06_CeremonialTextiles": [
+      26756,
+      21112,
+      42304
+    ],
+    "H07_Refectory_1": [
+      34777,
+      29978,
+      64686
+    ],
+    "H08_Refectory_2": [
+      34359,
+      29622,
+      63886
+    ],
+    "H09_Refectory_3": [
+      34281,
+      29572,
+      63806
+    ],
+    "H10_Refectory_4": [
+      34432,
+      29689,
+      64056
+    ],
+    "H11_SteppedDais": [
+      5882,
+      4849,
+      9864
+    ],
+    "H12_HighTable": [
+      10540,
+      8226,
+      19264
+    ],
+    "H13_HourglassCounter": [
+      2744,
+      2074,
+      4788
+    ],
+    "H14_SuspendedCandles": [
+      19448,
+      15334,
+      32912
+    ],
+    "H15_OpenOakDoors": [
+      5108,
+      3402,
+      8648
+    ],
+    "H16_ScreenAndGallery": [
+      1996,
+      1558,
+      3520
+    ],
+    "H17_Enchanted_roof": [
+      4504,
+      3374,
+      6748
+    ],
+    "Q01_Grass__regulation_oval": [
+      1730,
+      864,
+      1728
+    ],
+    "Q02_Grounds__chalk": [
+      1772,
+      952,
+      2096
+    ],
+    "Q03_West__three_rings": [
+      3426,
+      2694,
+      6480
+    ],
+    "Q04_East__three_rings": [
+      3426,
+      2694,
+      6480
+    ],
+    "Q05_Bleachers__raked_seating": [
+      20568,
+      8820,
+      17680
+    ],
+    "Q06_Spectator__timber_trestles": [
+      45312,
+      30344,
+      75248
+    ],
+    "Q07_Spectator__galleries": [
+      22200,
+      16572,
+      33456
+    ],
+    "Q08_Match__house_cloths": [
+      23996,
+      16952,
+      33976
+    ],
+    "Q09_Moor__verges": [
+      10800,
+      3435,
+      3930
+    ],
+    "Q10_Moor__stadium_approach": [
+      6352,
+      4186,
+      10532
+    ]
+  },
+  "palette": {
+    "stone": "998975",
+    "stone2": "766b5e",
+    "ashlar": "b4a38b",
+    "trim": "cab793",
+    "slate": "34414b",
+    "slate2": "45515d",
+    "lead": "444953",
+    "dark": "141a1b",
+    "glass": "263537",
+    "lit": "ffc477",
+    "wood": "4a301e",
+    "oak": "78533a",
+    "walnut": "60402b",
+    "iron": "444448",
+    "bronze": "886141",
+    "gold": "c5a063",
+    "floor": "776c5d",
+    "tile": "988777",
+    "plaster": "bfae97",
+    "red": "802927",
+    "green": "245b4a",
+    "blue": "263d68",
+    "cloth": "68564b",
+    "paper": "dfd1a8",
+    "candle": "edd8af",
+    "flame": "ffcd74",
+    "silver": "a59884",
+    "wine": "520d13",
+    "rock": "4b4844",
+    "rock2": "5c5a54",
+    "rock3": "363838",
+    "turf": "535841",
+    "turf2": "65613a",
+    "turf3": "3f4936",
+    "pine": "172222",
+    "pine2": "1e302a",
+    "pine3": "27382f",
+    "lake": "172b2d",
+    "hill": "323e3e",
+    "hill2": "354043",
+    "hill3": "404543",
+    "stained": "a4b7b4",
+    "ruby": "814d3b",
+    "amber": "bb9560",
+    "azure": "5a737b",
+    "patina": "577064",
+    "skyvault": "294056",
+    "starlight": "cde5fc",
+    "qgrass": "59623b",
+    "qgrass2": "647149",
+    "qchalk": "dddbbf",
+    "qmud": "776146",
+    "qred": "743027",
+    "qgold": "bc9243",
+    "qblue": "32495e",
+    "qsilver": "b2b5ab",
+    "qgreen": "34584a",
+    "qblack": "292828",
+    "qcream": "e2cc9b"
+  }
+}

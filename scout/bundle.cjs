@@ -1,0 +1,20 @@
+const fs=require('node:fs'), path=require('node:path'), zlib=require('node:zlib')
+const base=path.resolve(__dirname,'..')
+const file=p=>fs.readFileSync(path.resolve(base,p))
+const survey=JSON.parse(file('assets/survey.json'))
+const trial=process.argv.includes('--draft')
+for(let s of survey.cameras){
+  const src=path.resolve(base,'review/'+s.id+'.jpg')
+  const bytes=trial&&!fs.existsSync(src)?file('review/01.jpg'):fs.readFileSync(src)
+  s.img='data:image/jpeg;base64,'+bytes.toString('base64')
+}
+const js=require('esbuild').buildSync({entryPoints:[path.join(__dirname,'scout.js')],nodePaths:require.resolve.paths('three'),bundle:true,write:false,minify:true,format:'iife',target:['es2021'],legalComments:'inline'}).outputFiles[0].text
+const data=zlib.gzipSync(file('assets/HBP.glb'),{level:6}).toString('base64')
+const license=file('scout/THREE-LICENSE.txt').toString()+'\n'+file('scout/BVH-LICENSE.txt').toString()
+const html=file('scout/index.template.html').toString()
+ .replace('__WALKCSS__',()=>file('scout/walk.css').toString())
+ .replace('__JS__',()=>('/* '+license+' */\n'+js.replace(/<\/script/gi,'<\\/script')))
+ .replace('__SCHOOL__',()=>zlib.gzipSync(file('assets/School.glb'),{level:6}).toString('base64'))
+ .replace('__HDR__',()=>file('textures/wasteland_clouds_puresky_2k.hdr').toString('base64'))
+ .replace('__SURVEY__',()=>JSON.stringify(survey)).replace('__MODEL__',()=>data)
+fs.writeFileSync(path.resolve(base,trial?'../../work/v2/Scout.html':'Scout.html'),html)

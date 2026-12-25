@@ -1,6 +1,15 @@
 .DS_Store
 node_modules/
-*.blend*
-*.zip
+*.blend[0-9]*
 *.log
 .env*
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.avi
+*.mkv
+*.zip
+__pycache__/
+tools/.build/
+scout/film/rerender/
